@@ -8,8 +8,10 @@
         Element: {{ horoscope.element }} {{ horoscope.elementChar }}
       </h3>
       <img [src]="horoscope.imageUrl" [alt]="horoscope.sign" width="80" />
-      <p class="card-text">Age: {{ horoscope.age }} years ({{ horoscope.ageChar }})岁</p>
+      <p class="card-text">Age: {{ horoscope.age }} years {{ horoscope.ageChar }}岁</p>
+      <p class="card-text">Traits: {{ horoscope.traits.join(', ') }}</p>
       <p class="card-text">{{ horoscope.description }}</p>
+      <p class="card-text fst-italic">"Your quote: {{ horoscope.quote }}"</p>
     </div>
   </div>
 }

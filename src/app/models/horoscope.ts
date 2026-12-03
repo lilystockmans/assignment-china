@@ -19,4 +19,5 @@ export interface Horoscope {
   age: number;
   ageChar: string;
   imageUrl: string; // zodiac images
+  quote: string;
 }
