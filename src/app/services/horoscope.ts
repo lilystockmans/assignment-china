@@ -1,0 +1,136 @@
+import { Service } from '@angular/core';
+import { Horoscope as HoroscopeModel } from '../models/horoscope';
+
+interface SignDetail {
+  traits: string[];
+  description: string;
+}
+
+const SIGNS = [
+  'Monkey',  // 0 (e.g. 2004)
+  'Rooster', // 1
+  'Dog',     // 2
+  'Pig',     // 3
+  'Rat',     // 4
+  'Ox',      // 5
+  'Tiger',   // 6
+  'Rabbit',  // 7
+  'Dragon',  // 8
+  'Snake',   // 9
+  'Horse',   // 10
+  'Goat',    // 11
+];
+
+const SIGN_DETAILS: Record<string, SignDetail> = {
+  Rat: {
+    traits: ['Quick-witted', 'Resourceful', 'Adaptable'],
+    description: 'Clever and observant, you spot opportunities others miss and adapt fast to change.',
+  },
+  Ox: {
+    traits: ['Dependable', 'Patient', 'Determined'],
+    description: 'Steady and hardworking, you build lasting results through patience and quiet strength.',
+  },
+  Tiger: {
+    traits: ['Brave', 'Competitive', 'Confident'],
+    description: 'Bold and energetic, you meet challenges head-on and inspire people around you.',
+  },
+  Rabbit: {
+    traits: ['Gentle', 'Compassionate', 'Diplomatic'],
+    description: 'Thoughtful and calm, you value harmony, creativity, and meaningful connections.',
+  },
+  Dragon: {
+    traits: ['Charismatic', 'Ambitious', 'Fearless'],
+    description: 'Natural leaders with strong drive and imagination, drawn to big ideas and action.',
+  },
+  Snake: {
+    traits: ['Wise', 'Intuitive', 'Composed'],
+    description: 'Reflective and perceptive, you trust your intuition and think carefully before acting.',
+  },
+  Horse: {
+    traits: ['Energetic', 'Independent', 'Warm-hearted'],
+    description: 'Free-spirited and enthusiastic, you thrive on movement, freedom, and new experiences.',
+  },
+  Goat: {
+    traits: ['Creative', 'Kind', 'Gentle'],
+    description: 'Empathetic and artistic, you bring warmth, care, and imagination to everything you do.',
+  },
+  Monkey: {
+    traits: ['Curious', 'Playful', 'Inventive'],
+    description: 'Sharp-minded and inventive, you love solving puzzles with humor and originality.',
+  },
+  Rooster: {
+    traits: ['Observant', 'Honest', 'Hardworking'],
+    description: 'Organized and outspoken, you take pride in precision, reliability, and clear goals.',
+  },
+  Dog: {
+    traits: ['Loyal', 'Honest', 'Protective'],
+    description: 'Faithful and principled, you stand up for what is fair and care deeply for your circle.',
+  },
+  Pig: {
+    traits: ['Generous', 'Sincere', 'Easygoing'],
+    description: 'Warm and optimistic, you appreciate life’s joys and treat others with genuine kindness.',
+  },
+};
+
+@Service()
+export class Horoscope {
+  calculateHoroscope(birthDate: string, name?: string): HoroscopeModel {
+    const birthYear = Number(birthDate.split('-')[0]);
+    const zodiacYear = this.getZodiacYear(birthDate);
+
+    const signIndex = ((zodiacYear % 12) + 12) % 12;
+    const sign = SIGNS[signIndex];
+    const element = this.getElement(zodiacYear);
+    const details = SIGN_DETAILS[sign];
+
+    return {
+      name,
+      birthYear,
+      zodiacYear,
+      sign,
+      element,
+      traits: details.traits,
+      description: details.description,
+    };
+  }
+
+  private getZodiacYear(birthDate: string): number {
+    const [year, month, day] = birthDate.split('-').map(Number);
+
+    // Fast path outside the Jan 21 - Feb 20 window
+    if (month === 1 && day < 21) return year - 1;
+    if (month > 2 || (month === 2 && day > 20)) return year;
+
+    // Exact Chinese New Year check for dates between Jan 21 and Feb 20
+    const parts = new Intl.DateTimeFormat('en-US-u-ca-chinese', {
+      year: 'numeric',
+    }).formatToParts(new Date(`${birthDate}T12:00:00`));
+
+    const relatedYear = parts.find((p) => (p.type as string) === 'relatedYear')?.value;
+    return relatedYear ? Number(relatedYear) : year;
+  }
+
+  private getElement(year: number): string {
+    const lastDigit = ((year % 10) + 10) % 10;
+
+    switch (lastDigit) {
+      case 0:
+      case 1:
+        return 'Metal';
+      case 2:
+      case 3:
+        return 'Water';
+      case 4:
+      case 5:
+        return 'Wood';
+      case 6:
+      case 7:
+        return 'Fire';
+      case 8:
+      case 9:
+        return 'Earth';
+      default:
+        return '';
+    }
+  }
+}

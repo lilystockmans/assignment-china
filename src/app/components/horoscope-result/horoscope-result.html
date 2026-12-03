@@ -1,0 +1,13 @@
+@if (result(); as horoscope) {
+  <div class="card mt-4">
+    <div class="card-body">
+      <h3 class="card-title">
+        Horoscope: {{ horoscope.sign }}
+      </h3>
+      <h3 class="card-title">
+        Element: {{ horoscope.element }}
+      </h3>
+      <p class="card-text">{{ horoscope.description }}</p>
+    </div>
+  </div>
+}

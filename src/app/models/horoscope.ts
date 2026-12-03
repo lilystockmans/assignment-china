@@ -1,0 +1,17 @@
+
+
+export interface UserFormData {
+  name: string;
+  birthDate: string; // 'YYYY-MM-DD' from <input type="date">
+  location: string;
+}
+
+export interface Horoscope {
+  name?: string;
+  birthYear: number;
+  zodiacYear: number; // adjusted for Chinese New Year cutoff
+  sign: string;       // e.g. 'Monkey'
+  element: string;    // e.g. 'Wood'
+  traits: string[];
+  description: string;
+}
