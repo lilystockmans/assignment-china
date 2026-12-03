@@ -20,4 +20,6 @@ export interface Horoscope {
   ageChar: string;
   imageUrl: string; // zodiac images
   quote: string;
+  force: 'Yin' | 'Yang';
+  forceChar: string; // '阴' or '阳'
 }

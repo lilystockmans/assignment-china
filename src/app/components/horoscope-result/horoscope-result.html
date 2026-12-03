@@ -1,17 +1,14 @@
 @if (result(); as horoscope) {
   <div class="card mt-4">
     <div class="card-body">
-      <h3 class="card-title">
-        Horoscope: {{ horoscope.sign }} {{ horoscope.chineseChar }}
-      </h3>
-      <h3 class="card-title">
-        Element: {{ horoscope.element }} {{ horoscope.elementChar }}
-      </h3>
+      <h3 class="card-title">Horoscope: {{ horoscope.sign }} {{ horoscope.chineseChar }}</h3>
+      <h3 class="card-title">Element: {{ horoscope.element }} {{ horoscope.elementChar }}</h3>
+      <p class="card-text">Zodiac Force: {{ horoscope.force }} {{ horoscope.forceChar }}</p>
       <img [src]="horoscope.imageUrl" [alt]="horoscope.sign" width="80" />
       <p class="card-text">Age: {{ horoscope.age }} years {{ horoscope.ageChar }}岁</p>
       <p class="card-text">Traits: {{ horoscope.traits.join(', ') }}</p>
       <p class="card-text">{{ horoscope.description }}</p>
-      <p class="card-text fst-italic">"Your quote: {{ horoscope.quote }}"</p>
+      <p class="card-text fst-italic">Your quote: "{{ horoscope.quote }}"</p>
     </div>
   </div>
 }

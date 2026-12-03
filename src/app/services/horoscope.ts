@@ -124,8 +124,9 @@ export class Horoscope {
   calculateHoroscope(birthDate: string, name?: string): HoroscopeModel {
     const birthYear = Number(birthDate.split('-')[0]);
     const zodiacYear = this.getZodiacYear(birthDate);
+    const force = zodiacYear % 2 === 0 ? 'Yang' : 'Yin';
+    const forceChar = force === 'Yang' ? '阳' : '阴';
     const age = this.getAge(birthDate);
-
     const signIndex = ((zodiacYear % 12) + 12) % 12;
     const sign = SIGNS[signIndex];
     const element = this.getElement(zodiacYear);
@@ -136,6 +137,8 @@ export class Horoscope {
       name,
       birthYear,
       zodiacYear,
+      force,
+      forceChar,
       age,
       ageChar: this.toChineseNumber(age),
       sign,
