@@ -11,8 +11,11 @@ export interface Horoscope {
   birthYear: number;
   zodiacYear: number; // adjusted for Chinese New Year cutoff
   sign: string;       // e.g. 'Monkey'
+  chineseChar: string;
   element: string;    // e.g. 'Wood'
+  elementChar: string;
   traits: string[];
   description: string;
   age: number;
+  ageChar: string;
 }

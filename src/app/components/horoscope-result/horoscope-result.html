@@ -2,12 +2,12 @@
   <div class="card mt-4">
     <div class="card-body">
       <h3 class="card-title">
-        Horoscope: {{ horoscope.sign }}
+        Horoscope: {{ horoscope.sign }} {{ horoscope.chineseChar }}
       </h3>
       <h3 class="card-title">
-        Element: {{ horoscope.element }}
+        Element: {{ horoscope.element }} {{ horoscope.elementChar }}
       </h3>
-      <p class="card-text">Age: {{ horoscope.age }} years</p>
+      <p class="card-text">Age: {{ horoscope.age }} years ({{ horoscope.ageChar }})岁</p>
       <p class="card-text">{{ horoscope.description }}</p>
     </div>
   </div>

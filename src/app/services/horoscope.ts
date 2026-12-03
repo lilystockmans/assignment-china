@@ -2,6 +2,7 @@ import { Service } from '@angular/core';
 import { Horoscope as HoroscopeModel } from '../models/horoscope';
 
 interface SignDetail {
+  chineseChar: string;
   traits: string[];
   description: string;
 }
@@ -23,53 +24,73 @@ const SIGNS = [
 
 const SIGN_DETAILS: Record<string, SignDetail> = {
   Rat: {
+    chineseChar: '鼠',
     traits: ['Quick-witted', 'Resourceful', 'Adaptable'],
     description: 'Clever and observant, you spot opportunities others miss and adapt fast to change.',
   },
   Ox: {
+    chineseChar: '牛',
     traits: ['Dependable', 'Patient', 'Determined'],
     description: 'Steady and hardworking, you build lasting results through patience and quiet strength.',
   },
   Tiger: {
+    chineseChar: '虎',
     traits: ['Brave', 'Competitive', 'Confident'],
     description: 'Bold and energetic, you meet challenges head-on and inspire people around you.',
   },
   Rabbit: {
+    chineseChar: '兔',
     traits: ['Gentle', 'Compassionate', 'Diplomatic'],
     description: 'Thoughtful and calm, you value harmony, creativity, and meaningful connections.',
   },
   Dragon: {
+    chineseChar: '龙',
     traits: ['Charismatic', 'Ambitious', 'Fearless'],
     description: 'Natural leaders with strong drive and imagination, drawn to big ideas and action.',
   },
   Snake: {
+    chineseChar: '蛇',
     traits: ['Wise', 'Intuitive', 'Composed'],
     description: 'Reflective and perceptive, you trust your intuition and think carefully before acting.',
   },
   Horse: {
+    chineseChar: '马',
     traits: ['Energetic', 'Independent', 'Warm-hearted'],
     description: 'Free-spirited and enthusiastic, you thrive on movement, freedom, and new experiences.',
   },
   Goat: {
+    chineseChar: '羊',
     traits: ['Creative', 'Kind', 'Gentle'],
     description: 'Empathetic and artistic, you bring warmth, care, and imagination to everything you do.',
   },
   Monkey: {
+    chineseChar: '猴',
     traits: ['Curious', 'Playful', 'Inventive'],
     description: 'Sharp-minded and inventive, you love solving puzzles with humor and originality.',
   },
   Rooster: {
+    chineseChar: '鸡',
     traits: ['Observant', 'Honest', 'Hardworking'],
     description: 'Organized and outspoken, you take pride in precision, reliability, and clear goals.',
   },
   Dog: {
+    chineseChar: '狗',
     traits: ['Loyal', 'Honest', 'Protective'],
     description: 'Faithful and principled, you stand up for what is fair and care deeply for your circle.',
   },
   Pig: {
+    chineseChar: '猪',
     traits: ['Generous', 'Sincere', 'Easygoing'],
     description: 'Warm and optimistic, you appreciate life’s joys and treat others with genuine kindness.',
   },
+};
+
+const ELEMENT_CHARS: Record<string, string> = {
+  Metal: '金',
+  Water: '水',
+  Wood: '木',
+  Fire: '火',
+  Earth: '土',
 };
 
 @Service()
@@ -89,8 +110,11 @@ export class Horoscope {
       birthYear,
       zodiacYear,
       age,
+      ageChar: this.toChineseNumber(age),
       sign,
+      chineseChar: details.chineseChar,
       element,
+      elementChar: ELEMENT_CHARS[element] ?? '',
       traits: details.traits,
       description: details.description,
     };
@@ -105,6 +129,28 @@ export class Horoscope {
       age--;
     }
     return Math.max(age, 0); // Ensure age is not negative
+  }
+
+  private toChineseNumber(num: number): string {
+    const digits = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+
+    if (num < 10) return digits[num];
+
+    if (num < 100) {
+      const tens = Math.floor(num / 10);
+      const ones = num % 10;
+      const tensPart = tens === 1 ? '十' : `${digits[tens]}十`;
+      const onesPart = ones === 0 ? '' : digits[ones];
+      return `${tensPart}${onesPart}`;
+    }
+
+    const hundreds = Math.floor(num / 100);
+    const rest = num % 100;
+    if (rest === 0) return `${digits[hundreds]}百`;
+    if (rest < 10) return `${digits[hundreds]}百零${digits[rest]}`;
+    const tens = Math.floor(rest / 10);
+    const ones = rest % 10;
+    return `${digits[hundreds]}百${digits[tens]}十${ones === 0 ? '' : digits[ones]}`;
   }
 
   private getZodiacYear(birthDate: string): number {
