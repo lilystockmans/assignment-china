@@ -14,4 +14,5 @@ export interface Horoscope {
   element: string;    // e.g. 'Wood'
   traits: string[];
   description: string;
+  age: number;
 }

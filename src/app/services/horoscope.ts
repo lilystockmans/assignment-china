@@ -77,6 +77,7 @@ export class Horoscope {
   calculateHoroscope(birthDate: string, name?: string): HoroscopeModel {
     const birthYear = Number(birthDate.split('-')[0]);
     const zodiacYear = this.getZodiacYear(birthDate);
+    const age = this.getAge(birthDate);
 
     const signIndex = ((zodiacYear % 12) + 12) % 12;
     const sign = SIGNS[signIndex];
@@ -87,11 +88,23 @@ export class Horoscope {
       name,
       birthYear,
       zodiacYear,
+      age,
       sign,
       element,
       traits: details.traits,
       description: details.description,
     };
+  }
+
+  private getAge(birthDate: string): number {
+    const [year, month, day] = birthDate.split('-').map(Number);
+    const today = new Date();
+    let age = today.getFullYear() - year;
+    const currentMonth = today.getMonth() + 1; // Months are 0-indexed
+    if (currentMonth < month || (currentMonth === month && today.getDate() < day)) {
+      age--;
+    }
+    return Math.max(age, 0); // Ensure age is not negative
   }
 
   private getZodiacYear(birthDate: string): number {
