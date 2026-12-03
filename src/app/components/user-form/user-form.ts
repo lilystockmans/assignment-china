@@ -7,20 +7,52 @@ import { UserFormData } from '../../models/horoscope';
   selector: 'app-user-form',
   styleUrl: './user-form.css',
   template: `
-    <form (ngSubmit)="onSubmit()">
-      <p>Naam</p>
-      <input type="text" name="name" [(ngModel)]="name" />
+    <p class="wx-section-label">Your Details</p>
+    <div class="card wx-card">
+      <div class="card-body p-3 p-sm-4">
+        <form (ngSubmit)="onSubmit()">
+          <div class="form-group">
+            <label class="wx-form-label" for="wx-name">Name</label>
+            <input
+              id="wx-name"
+              type="text"
+              class="form-control wx-input"
+              name="name"
+              [(ngModel)]="name"
+              placeholder="Enter your name"
+            />
+          </div>
 
-      <p>Birth date</p>
-      <input type="date" name="birthDate" [(ngModel)]="birthDate" required />
+          <div class="form-group">
+            <label class="wx-form-label" for="wx-birthdate">Birth date</label>
+            <input
+              id="wx-birthdate"
+              type="date"
+              class="form-control wx-input"
+              name="birthDate"
+              [(ngModel)]="birthDate"
+              required
+            />
+          </div>
 
-      <p>Location</p>
-      <input type="text" name="location" [(ngModel)]="location" />
+          <div class="form-group mb-4">
+            <label class="wx-form-label" for="wx-location">Location</label>
+            <input
+              id="wx-location"
+              type="text"
+              class="form-control wx-input"
+              name="location"
+              [(ngModel)]="location"
+              placeholder="e.g. Brussels, Beijing"
+            />
+          </div>
 
-      <div class="mt-3">
-        <button type="submit" class="btn btn-primary">Calculate</button>
+          <button type="submit" class="btn btn-primary btn-block wx-btn-primary">
+            Calculate
+          </button>
+        </form>
       </div>
-    </form>
+    </div>
   `,
 })
 export class UserForm {

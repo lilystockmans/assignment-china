@@ -1,0 +1,7 @@
+.wx-form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--wx-text-primary);
+  margin-bottom: 6px;
+}

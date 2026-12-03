@@ -1,1 +1,114 @@
-/* You can add global styles to this file, and also import other style files */
+/* WeChat / WeUI Design Tokens + Bootstrap 4 Overrides */
+:root {
+  --wx-bg: #EDEDED;
+  --wx-surface: #FFFFFF;
+  --wx-surface-active: #ECECEC;
+  --wx-green: #07C160;
+  --wx-green-active: #06AD56;
+  --wx-green-soft: rgba(7, 193, 96, 0.12);
+  --wx-bubble-green: #95EC69;
+  --wx-text-primary: #191919;
+  --wx-text-secondary: #7F7F7F;
+  --wx-text-muted: #B2B2B2;
+  --wx-divider: rgba(0, 0, 0, 0.08);
+  --wx-link: #576B95;
+  --wx-error: #FA5151;
+  --wx-error-bg: #FFF0F0;
+  --wx-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--wx-font);
+  color: var(--wx-text-primary);
+  background-color: var(--wx-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* WeChat-styled Bootstrap Cards & Cells */
+.wx-card {
+  background-color: var(--wx-surface);
+  border: 1px solid var(--wx-divider);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+}
+
+.wx-section-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--wx-text-secondary);
+  margin: 0 0 8px 4px;
+}
+
+/* Bootstrap Form & Button Overrides in WeChat Style */
+.wx-input.form-control {
+  background-color: var(--wx-bg);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--wx-text-primary);
+  font-size: 15px;
+  min-height: 44px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wx-input.form-control::placeholder {
+  color: var(--wx-text-muted);
+}
+
+.wx-input.form-control:focus {
+  background-color: var(--wx-surface);
+  border-color: var(--wx-green);
+  box-shadow: 0 0 0 3px var(--wx-green-soft);
+  color: var(--wx-text-primary);
+}
+
+.wx-btn-primary.btn-primary {
+  background-color: var(--wx-green);
+  border-color: var(--wx-green);
+  border-radius: 8px;
+  min-height: 46px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.wx-btn-primary.btn-primary:hover,
+.wx-btn-primary.btn-primary:focus {
+  background-color: #06B559;
+  border-color: #06B559;
+  box-shadow: 0 0 0 3px var(--wx-green-soft);
+}
+
+.wx-btn-primary.btn-primary:active,
+.wx-btn-primary.btn-primary:not(:disabled):not(.disabled):active {
+  background-color: var(--wx-green-active);
+  border-color: var(--wx-green-active);
+}
+
+.wx-btn-primary.btn-primary:disabled {
+  background-color: var(--wx-green);
+  border-color: var(--wx-green);
+  opacity: 0.45;
+}
+
+/* Bootstrap Alert Override */
+.wx-alert-danger.alert-danger {
+  background-color: var(--wx-error-bg);
+  border-color: rgba(250, 81, 81, 0.25);
+  color: var(--wx-error);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.wx-badge-green {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background-color: var(--wx-green-soft);
+  color: var(--wx-green);
+  font-size: 12px;
+  font-weight: 600;
+}
