@@ -9,5 +9,6 @@ export interface CurrentConditions {
 
 export interface Weather {
   resolvedAddress: string;
+  timezone?: string;
   currentConditions: CurrentConditions;
 }

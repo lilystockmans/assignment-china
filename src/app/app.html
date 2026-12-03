@@ -40,7 +40,16 @@
         <div class="card wx-card">
           <div class="card-body d-flex align-items-center justify-content-between">
             <div class="pr-3 wx-weather-details">
-              <h4 class="wx-weather-location mb-1">{{ w.resolvedAddress }}</h4>
+              <h4 class="wx-weather-location mb-0 text-capitalize">{{ w.resolvedAddress.split(',')[0] }}</h4>
+              @if (w.resolvedAddress.includes(',') || w.timezone) {
+                <small class="text-muted d-block mb-1">
+                  @if (w.resolvedAddress.includes(',')) {
+                    {{ w.resolvedAddress.slice(w.resolvedAddress.indexOf(',') + 1).trim() }}
+                  }
+                  @if (w.resolvedAddress.includes(',') && w.timezone) { · }
+                  @if (w.timezone) { {{ w.timezone }} }
+                </small>
+              }
               <div class="d-flex align-items-center flex-wrap mb-1">
                 <span class="wx-weather-temp mr-2">{{ w.currentConditions.temp }} °C</span>
                 <span class="wx-badge-green">{{ w.currentConditions.conditions }}</span>

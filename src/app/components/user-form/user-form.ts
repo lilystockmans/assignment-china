@@ -10,7 +10,7 @@ import { UserFormData } from '../../models/horoscope';
     <p class="wx-section-label">Your Details</p>
     <div class="card wx-card">
       <div class="card-body p-3 p-sm-4">
-        <form (ngSubmit)="onSubmit()">
+        <form (ngSubmit)="onSubmit()" novalidate>
           <div class="form-group">
             <label class="wx-form-label" for="wx-name">Name</label>
             <input
@@ -29,10 +29,14 @@ import { UserFormData } from '../../models/horoscope';
               id="wx-birthdate"
               type="date"
               class="form-control wx-input"
+              [class.is-invalid]="submitted() && !birthDate()"
               name="birthDate"
               [(ngModel)]="birthDate"
               required
             />
+            @if (submitted() && !birthDate()) {
+              <small class="text-danger d-block mt-1">Please enter your birth date.</small>
+            }
           </div>
 
           <div class="form-group mb-4">
@@ -41,10 +45,15 @@ import { UserFormData } from '../../models/horoscope';
               id="wx-location"
               type="text"
               class="form-control wx-input"
+              [class.is-invalid]="submitted() && !location().trim()"
               name="location"
               [(ngModel)]="location"
               placeholder="e.g. Brussels, Beijing"
+              required
             />
+            @if (submitted() && !location().trim()) {
+              <small class="text-danger d-block mt-1">Please enter a location.</small>
+            }
           </div>
 
           <button type="submit" class="btn btn-primary btn-block wx-btn-primary">
@@ -59,15 +68,17 @@ export class UserForm {
   name = signal('');
   birthDate = signal('');
   location = signal('');
+  submitted = signal(false);
 
   formSubmit = output<UserFormData>();
 
   onSubmit() {
-    if (!this.birthDate()) return;
+    this.submitted.set(true);
+    if (!this.birthDate() || !this.location().trim()) return;
     this.formSubmit.emit({
       name: this.name(),
       birthDate: this.birthDate(),
-      location: this.location(),
+      location: this.location().trim(),
     });
   }
 }
