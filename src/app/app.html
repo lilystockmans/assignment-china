@@ -1,4 +1,38 @@
 <div class="container mt-4">
   <app-user-form (formSubmit)="onFormSubmit($event)" />
+
+  <!-- Current date & time -->
+  <p class="text-muted mt-3">{{ now() | date:'medium' }}</p>
+
+  <!-- Weather states from WeatherService signals -->
+  @if (weatherService.loading()) {
+    <p>Loading weather...</p>
+  }
+
+  @if (weatherService.error(); as err) {
+    <div class="alert alert-danger">{{ err }}</div>
+  }
+
+  @if (weatherService.weather(); as w) {
+    <div class="card mt-3">
+      <div class="card-body d-flex align-items-center justify-content-between">
+        <div>
+          <h4 class="card-title mb-1">{{ w.resolvedAddress }}</h4>
+          <p class="mb-0">
+            {{ w.currentConditions.temp }} °C — {{ w.currentConditions.conditions }}
+          </p>
+          <small class="text-muted">
+            Humidity: {{ w.currentConditions.humidity }}% |
+            Wind: {{ w.currentConditions.windspeed }} km/h
+          </small>
+        </div>
+
+        @if (weatherService.weatherGif(); as gif) {
+          <img [src]="gif" [alt]="w.currentConditions.conditions" width="80" />
+        }
+      </div>
+    </div>
+  }
+
   <app-horoscope-result [result]="horoscope()" />
 </div>
